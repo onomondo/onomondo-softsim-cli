@@ -6,6 +6,8 @@
   "timezone": "Europe/Copenhagen",
   "dependencyDashboard": true,
   "rebaseWhen": "never",
+  "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
   "lockFileMaintenance": {
     "enabled": true,
     "minimumReleaseAge": null
@@ -28,24 +30,13 @@
   ],
   "packageRules": [
     {
-      "description": "GitHub actions should wait 7 days; github-tags lacks releaseTimestamp, so treat timestamp-less releases as stable to avoid stalling stability-days forever.",
+      "description": "GitHub actions follow the 14-day minimum release age; github-tags lacks releaseTimestamp, so treat timestamp-less releases as stable to avoid stalling stability-days forever.",
       "matchManagers": [
         "github-actions"
       ],
       "groupName": "github-actions",
-      "minimumReleaseAge": "7 days",
+      "minimumReleaseAge": "14 days",
       "minimumReleaseAgeBehaviour": "timestamp-optional"
-    },
-    {
-      "description": "Digest updates re-pin an already-released tag; the tag itself has been out for 7 days, so don't gate the pin on a nonexistent release age.",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchUpdateTypes": [
-        "digest",
-        "pinDigest"
-      ],
-      "minimumReleaseAge": null
     }
   ]
 }
